@@ -1,0 +1,32 @@
+[dependency-groups]
+dev = [
+  "deptry"
+]
+
+[project]
+authors = [
+  {name = "ninanor", email = "ninanor@nina.no"}
+]
+# PEP 621 project metadata
+# See https://www.python.org/dev/peps/pep-0621/
+dependencies = [
+  "fastapi[standard]>=0.117.1",
+  "pandoc>=2.4",
+  "pydantic>=2.11.9"
+]
+description = ""
+license = "GPL-3.0+"
+name = "fastdoc"
+readme = "README.md"
+requires-python = ">=3.10"
+version = "0.1.0"
+
+[project.scripts]
+fastdoc = "main:start"
+
+[tool.ruff]
+fix = true
+
+[tool.ruff.lint]
+ignore = ["COM812"]
+select = ["E", "W", "I", "F", "UP", "S", "B", "A", "COM", "LOG", "PTH", "Q"]

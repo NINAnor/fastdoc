@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+    environment:
+        DEBUG: True
+    command: uv run fastapi dev main.py --host 0.0.0.0
+    ports:
+      - 8011:8000
+    #command: uv run pdb -c continue main.py
+    develop:
+      watch:
+        # Sync the working directory with the `/app` directory in the container
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+        - action: rebuild
+          path: ./pyproject.toml
