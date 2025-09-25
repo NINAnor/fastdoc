@@ -21,4 +21,4 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen
 
 ENTRYPOINT ["/app/entrypoint.sh"]
-CMD ["uv", "run", "fastapi", "run", "--workers", "4", "main.py" "--host", "0.0.0.0"]
+CMD ["uv", "run", "fastapi", "run", "--workers", "4", "main.py", "--host", "0.0.0.0"]
