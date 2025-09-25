@@ -2,10 +2,12 @@
 
 """Main script."""
 
+import io
 from enum import Enum
 
 import pandoc
-from fastapi import FastAPI, PlainTextResponse, StreamingResponse
+from fastapi import FastAPI
+from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
 
 
@@ -118,7 +120,7 @@ def get_media_type(output_format: OutputFormat) -> str:
         }
     },
 )
-async def convert(request: ConvertRequest, w):
+async def convert(request: ConvertRequest):
     doc = pandoc.read(
         request.text, format=request.input_format.value, options=request.input_options
     )
@@ -129,6 +131,6 @@ async def convert(request: ConvertRequest, w):
     media_type = get_media_type(request.output_format)
 
     if isinstance(content, bytes):
-        return StreamingResponse(content, media_type=media_type)
+        return StreamingResponse(io.BytesIO(content), media_type=media_type)
     else:
         return PlainTextResponse(content, media_type=media_type)
